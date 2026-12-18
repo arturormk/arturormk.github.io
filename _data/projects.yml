@@ -128,6 +128,17 @@ projects:
       A live, read-only terminal viewer for uncommitted Git changes, made to
       sit beside a coding agent in a terminal, tmux or Byobu pane.
 
+  - repo: vaultdb
+    title: VaultDB
+    group: Developer & data tools
+    lang: Rust
+    page: /projects/vaultdb/
+    status: release candidate
+    summary: >-
+      A database over a folder of Markdown notes: SQL queries, full-text
+      search and safe, lossless edits for you, your programs and AI agents,
+      with the notes as the only source of truth.
+
   - repo: api-almanac-rust
     title: API Almanac
     group: Developer & data tools
