@@ -150,6 +150,17 @@ projects:
       search and safe, lossless edits for you, your programs and AI agents,
       with the notes as the only source of truth.
 
+  - repo: sideband
+    title: Sideband
+    group: Developer & data tools
+    lang: Rust
+    page: /projects/sideband/
+    status: in development
+    summary: >-
+      A shared medium where people, AI agents and processes publish posts,
+      documents and scratchpads, and each decides what is relevant; kept as
+      Markdown in an Obsidian-compatible vault.
+
   - repo: api-almanac-rust
     title: API Almanac
     group: Developer & data tools
