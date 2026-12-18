@@ -360,12 +360,12 @@ tools may change.
 - **Agents**: Claude Code and Codex are configured in the repository.
   Other MCP clients that speak stdio should work, but haven't been
   tested.
-- **Parts library**: 46 standard parts (resistors, ceramic and
+- **Parts library**: 48 standard parts (resistors, ceramic and
   electrolytic capacitors, diodes and LEDs, TO-92 and TO-220 packages,
-  DIP packages, pin headers, screw terminals, Dupont pins and jumpers),
-  plus the Part designer and library folders for your own. The Arduino
-  Nano, RS-485 breakout and RJ45 jacks of the example are project parts
-  that travel with it.
+  DIP packages, pin headers, screw terminals, an Arduino Nano, Dupont
+  pins and jumpers), plus the Part designer and library folders for your
+  own. The RS-485 breakout and RJ45 jacks of the example are project
+  parts that travel with it.
 
 Not there yet: creating parts through MCP, which agents can only read
 today. The build order is a heuristic: it follows the
@@ -430,4 +430,6 @@ design for problems and fix them".
 
 Perfboard Designer is licensed under MIT. It was built with AI coding
 agents: Codex designed and wrote the Rust engine, the MCP server and the
-first UI, and Claude Code reworked the UI into the editor you see above.
+first UI, and Claude Code reworked the UI into the editor you see above,
+then added assembly planning, the wire guides, the breadboard layout and
+the component libraries.
