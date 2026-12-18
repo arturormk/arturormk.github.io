@@ -44,6 +44,17 @@ projects:
       Portable, offline-first SSH workspace: a CLI, a terminal UI and a
       desktop app over one local vault, running your system OpenSSH.
 
+  - repo: loginproxy
+    title: LoginProxy
+    group: Systems & networking
+    lang: Go
+    page: /projects/loginproxy/
+    status: pre-1.0
+    summary: >-
+      Authentication and session service behind NGINX: applications get a
+      verified user UUID in trusted headers and never handle passwords,
+      cookies or tokens.
+
   - repo: philips-sicp-client
     group: Displays & media
     lang: Python
