@@ -116,10 +116,10 @@ it treats every write as something that can go wrong.
 
 ## What it supports today
 
-VaultDB's current version is **1.0.0-rc1**, a release candidate. The JSON
-API, MCP tools and query tables are meant to be what 1.0 ships, but may
-still change before then. The project describes itself as early: the core
-is built and tested on **Linux**.
+VaultDB's current version is **1.1.0**, its first release. Within 1.x, the
+JSON API, MCP tools and query tables change only by additions: nothing is
+renamed or removed. The project describes itself as early: the core is
+built and tested on **Linux**.
 
 - **Any folder of Markdown files**, including Obsidian vaults. Links
   resolve as Obsidian resolves them; hidden folders are skipped, as
@@ -151,15 +151,26 @@ an application of your own, follow the
   below use the small test vault from the repository.</p>
 </div>
 
-### 1. Build and install
+### 1. Install
 
-You need Rust 1.91 or newer ([rustup](https://rustup.rs)). SQLite is
-bundled, so there is nothing else to install.
+Each [release](https://github.com/arturormk/vaultdb/releases) has `.deb`
+and `.rpm` packages for x86_64 and arm64, for glibc 2.34 or newer (Debian
+12, Ubuntu 22.04, RHEL 9 and its rebuilds, Fedora):
+
+```bash
+sudo apt install ./vaultdb_1.1.0-1_amd64.deb    # Debian, Ubuntu
+sudo dnf install ./vaultdb-1.1.0-1.x86_64.rpm   # RHEL, Fedora
+```
+
+To build from source instead, you need Rust 1.91 or newer
+([rustup](https://rustup.rs)). SQLite is bundled, so there is nothing
+else to install. The steps below use the source checkout for its test
+vault, so clone it either way.
 
 ```bash
 git clone https://github.com/arturormk/vaultdb.git
 cd vaultdb
-# builds, then asks before installing vaultdb into ~/.cargo/bin
+# from source only: builds, then asks before installing vaultdb
 ./quickstart.sh release
 ```
 
