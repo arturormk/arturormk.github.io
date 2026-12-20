@@ -144,7 +144,6 @@ projects:
     group: Developer & data tools
     lang: Rust
     page: /projects/vaultdb/
-    status: release candidate
     summary: >-
       A database over a folder of Markdown notes: SQL queries, full-text
       search and safe, lossless edits for you, your programs and AI agents,
