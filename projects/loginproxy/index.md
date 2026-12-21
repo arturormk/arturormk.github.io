@@ -19,6 +19,7 @@ facts:
   - Applications never see usernames, passwords or cookies
   - Works with any language or framework, over plain HTTP
   - Browser sessions, single sign-on and access tokens for agents
+  - Authenticator codes and passkeys as second factors
   - One Go binary, SQLite, a hardened systemd unit
   - MIT licensed
 ---
@@ -77,6 +78,14 @@ application renders the form and declares an endpoint such as
 `POST /login`; LoginProxy checks the password and creates the session
 *before* forwarding the request, and the application only renders the
 result it finds in `X-Auth-Result`.
+
+<figure class="shot">
+  <img src="sideband-sign-in.png" width="800" height="480"
+    alt="Sideband's sign-in page in Spanish: username and password fields, a keep-me-signed-in checkbox and a sign-in button">
+  <figcaption>Sideband's sign-in page, in its own language and style.
+  The form posts to Sideband's address, but LoginProxy checks the
+  password first: Sideband never receives it.</figcaption>
+</figure>
 
 ## Security in one place
 
@@ -137,6 +146,12 @@ are in the [security document](https://github.com/arturormk/loginproxy/blob/main
 - **Signing in:** login, logout, logout everywhere, password change and
   "remember me", with rate limiting and generic failure messages that
   don't reveal whether an account exists.
+- **Second factors,** chosen per realm: a code from an authenticator app
+  after the password, or a code alone, with enrollment by QR code,
+  recovery codes and a persistent lockout. Passkeys work as the second
+  step or for passwordless sign-in.
+- **Machines:** service accounts sign in with access tokens, or with an
+  SSH key that signs a one-time challenge for a token lasting an hour.
 - **Applications:** any language that speaks HTTP, over TCP or a Unix
   socket. Per application, authentication can be off, optional, or
   required (anonymous browsers are sent to your sign-in page).
@@ -148,9 +163,8 @@ are in the [security document](https://github.com/arturormk/loginproxy/blob/main
 
 Deliberately not supported: open registration, anonymous sessions, social
 login, LDAP or SAML, email verification, and roles or permissions, which
-stay with your applications. A password is the only factor for now:
-**multi-factor authentication, with passkeys and recovery codes, is the top
-priority after 1.0**.
+stay with your applications. Realms that allow only passkeys are not
+supported yet.
 
 ## Get started
 
