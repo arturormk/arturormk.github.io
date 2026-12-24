@@ -33,8 +33,8 @@ projects:
     page: /projects/syncopate/
     summary: >-
       Terminal front end to rsync for copying large directory trees to a
-      local disk: progress for the whole job, safe stop and continue, and
-      checks on the destination.
+      local disk: progress for the whole job, safe stop and continue,
+      checks on the destination, and music that follows the speed.
 
   - repo: monitor-dhcp-rust
     title: monitor-dhcp
