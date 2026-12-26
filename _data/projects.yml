@@ -54,6 +54,16 @@ projects:
       Portable, offline-first SSH workspace: a CLI, a terminal UI and a
       desktop app over one local vault, running your system OpenSSH.
 
+  - repo: virtty
+    title: virtty
+    group: Systems & networking
+    lang: Rust
+    page: /projects/virtty/
+    summary: >-
+      Terminal UI for everyday work with libvirt virtual machines: a live
+      list with IP addresses, one-key start and stop, viewer and console,
+      and your own actions such as SSH.
+
   - repo: loginproxy
     title: LoginProxy
     group: Systems & networking
