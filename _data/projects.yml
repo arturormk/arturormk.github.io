@@ -54,6 +54,14 @@ projects:
       Portable, offline-first SSH workspace: a CLI, a terminal UI and a
       desktop app over one local vault, running your system OpenSSH.
 
+  - repo: mcp-ssh
+    group: Systems & networking
+    lang: Python
+    page: /projects/mcp-ssh/
+    summary: >-
+      Give an AI agent temporary access to one SSH account over MCP, and
+      approve each command in your own terminal before it runs.
+
   - repo: virtty
     title: virtty
     group: Systems & networking
