@@ -177,6 +177,15 @@ projects:
       Linux (commands, files, network), so that you or another agent can
       check it against the task.
 
+  - repo: claude-bubble
+    group: Developer & data tools
+    lang: Shell
+    page: /projects/claude-bubble/
+    summary: >-
+      Run Claude Code in a Linux sandbox that can write to the current
+      project and little else, using the compilers and tools you already
+      have.
+
   - repo: vaultdb
     title: VaultDB
     group: Developer & data tools
