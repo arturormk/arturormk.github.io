@@ -167,9 +167,10 @@ model provider.
 mcp-ssh is new, at version 0.1.0. It runs on **Linux** and connects to one
 account at a time, given as `user@` and a literal IPv4 or IPv6 address.
 
-- **Agents:** tested with the Codex CLI. Other MCP clients that support
-  Streamable HTTP with an `Authorization` header should work, but the ChatGPT
-  desktop app and Claude Code haven't been tested as clients yet.
+- **Agents:** tested with the Codex CLI, and also used from the ChatGPT
+  desktop app in Codex mode. Other MCP clients that support Streamable HTTP
+  with an `Authorization` header should work, but Claude Code hasn't been
+  tested as a client yet.
 - **Reviewer:** Claude Code only, for now.
 - **Commands:** each one gets a fresh shell with no terminal and no input, so
   interactive programs won't work and nothing carries over to the next one.
@@ -201,6 +202,9 @@ The script asks how you want to install it: with uv for your user only, which
 needs no root, or as a `.deb` or `.rpm` package for the whole system. It
 builds the package on your computer, for x86-64 or ARM64, and asks again
 before installing it.
+
+Install it from the repository only. The `mcp-ssh` on PyPI is an unrelated
+project.
 
 Then check that plain `ssh` reaches the machine without asking for a
 password. Use your own account and address here and below:
