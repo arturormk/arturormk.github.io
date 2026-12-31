@@ -119,12 +119,42 @@ mcp-ssh alice@192.0.2.10 --review all --review-agent claude \
     --mission ./mission.md
 ```
 
-The review appears above the question, and you still decide. A stricter mode
-requires both agents to agree before you are even asked.
+The review appears above the question, and you still decide.
 
 There is also an automatic mode. On its own, `--auto` runs ordinary commands
 without asking you. Together with the review above, they run by themselves
-only if it finds nothing wrong; otherwise you are asked.
+only if it finds nothing wrong; otherwise you are asked. Root commands
+requested through `--sudo` always wait for you.
+
+### Let the agent hear the advice
+
+A reviewer sometimes passes a command but notices a catch, such as a disk
+test that may only be reading the drive's cache. Add `--review-feedback`, and
+up to three short observations like that go back to the agent with the
+command's result, so it can take them into account. Nothing else changes.
+
+### Consensus: both agents must agree
+
+For delicate work, you can require more. In consensus mode the agent hears
+the reviewer's observations *before* the command runs, and has to decide
+whether it still wants it:
+
+```bash
+mcp-ssh alice@192.0.2.10 --review all --review-agent claude \
+    --mission ./mission.md --review-mode consensus
+```
+
+<ol class="steps">
+  <li><strong>The reviewer passes it</strong><span>Any doubt, objection or failed review ends the request. Nothing runs, and your terminal shows why.</span></li>
+  <li><strong>The agent confirms</strong><span>It reads the observations, then proceeds or cancels. No answer within 120 seconds means nothing runs.</span></li>
+  <li><strong>You approve</strong><span>Only now are you asked. With <code>--auto</code>, ordinary commands run at this point, and root commands still wait for you.</span></li>
+</ol>
+
+So you are only asked about commands that both agents stand behind. You can
+type `c` to cancel while they decide, but you can't overrule an objection;
+for that, restart in the default mode.
+
+### What a review can't do
 
 A review is a second opinion, not a guarantee. The reviewer sees the text of
 the request, not the remote machine, and it can be wrong. It uses your
@@ -164,8 +194,13 @@ You need the OpenSSH client and [uv](https://docs.astral.sh/uv/):
 ```bash
 git clone https://github.com/arturormk/mcp-ssh.git
 cd mcp-ssh
-uv tool install .
+./quickstart.sh
 ```
+
+The script asks how you want to install it: with uv for your user only, which
+needs no root, or as a `.deb` or `.rpm` package for the whole system. It
+builds the package on your computer, for x86-64 or ARM64, and asks again
+before installing it.
 
 Then check that plain `ssh` reaches the machine without asking for a
 password. Use your own account and address here and below:
@@ -195,7 +230,8 @@ tool_timeout_sec = 720
 The helper fetches the credential of the running session, so there is
 nothing to copy. Codex also asks for its own approval of each command; the
 [README](https://github.com/arturormk/mcp-ssh/blob/main/README.md#connect-chatgpt--codex)
-shows how to be asked only once, and how to set up other clients.
+shows how to be asked only once, including in consensus mode, and how to set
+up other clients.
 
 ### 3. Start a session
 
@@ -214,8 +250,9 @@ The first request appears in your terminal. When you are done, press Ctrl+C.
 
 - **[README](https://github.com/arturormk/mcp-ssh/blob/main/README.md)**:
   every option, root commands, reviews, security notes and troubleshooting.
-- **[Design blueprint](https://github.com/arturormk/mcp-ssh/blob/main/docs/BLUEPRINT.md)**
-  and **[agent review design](https://github.com/arturormk/mcp-ssh/blob/main/docs/BLUEPRINT-AgentReview.md)**:
+- **[Design blueprint](https://github.com/arturormk/mcp-ssh/blob/main/docs/BLUEPRINT.md)**,
+  **[agent review design](https://github.com/arturormk/mcp-ssh/blob/main/docs/BLUEPRINT-AgentReview.md)**
+  and **[feedback and consensus design](https://github.com/arturormk/mcp-ssh/blob/main/docs/BLUEPRINT-AgentReview-Addendum.md)**:
   the thinking behind it, and possible next steps.
 - **[Security policy](https://github.com/arturormk/mcp-ssh/blob/main/SECURITY.md)**:
   how to report a vulnerability privately.
