@@ -167,6 +167,16 @@ projects:
       A live, read-only terminal viewer for uncommitted Git changes, made to
       sit beside a coding agent in a terminal, tmux or Byobu pane.
 
+  - repo: agentguard
+    group: Developer & data tools
+    lang: Rust
+    page: /projects/agentguard/
+    status: early
+    summary: >-
+      Records what a command-line AI agent and its child processes do on
+      Linux (commands, files, network), so that you or another agent can
+      check it against the task.
+
   - repo: vaultdb
     title: VaultDB
     group: Developer & data tools
